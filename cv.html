@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV saya</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="loader-wrapper">
+        <div class="loader"></div>
+        <p>MEMUAT...</p>
+    </div>
+    
+    <div class="loader-wrapper">
+        <div class="loader"></div>
+        <p>MEMUAT...</p>
+    </div>
+    <div class="ambient-blur blob-1"></div>
+    <div class="ambient-blur blob-2"></div>
+    <div class="ambient-blur blob-3"></div>
+
+    <nav class="navbar">
+        <div class="nav-logo"><img src="images/logo.jpg" alt="Logo"></div>
+        <ul class="nav-menu">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="profil.html" class="active">Profil</a></li>
+            <li><a href="skill.html">Skill</a></li>
+            <li><a href="karya.html">Karya</a></li>
+        </ul>
+    </nav>
+
+    <section class="cv-page-section animate-on-scroll">
+        <div class="cv-header">
+            <h2>cv <span class="highlight">Saya</span></h2>
+            <p>Berikut adalah detail riwayat pendidikan dan pengalaman profesional saya.</p>
+        </div>
+
+       <div class="cv-container">
+            <iframe src="images/cv.pdf" class="cv-pdf-viewer" title="CV Frontend Developer"></iframe>
+
+            <a href="images/cv.pdf" download="CV_Saya.pdf" class="contact-btn download-btn">
+                <i class="fa-solid fa-download"></i> Download CV
+            </a>
+        </div>
+    </section>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

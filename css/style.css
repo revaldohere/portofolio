@@ -1,0 +1,838 @@
+/* Reset & Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Background sangat gelap agar neon menyala */
+    --bg-main: #0a0f1a; 
+    --card-glass: rgba(20, 25, 45, 0.6);
+    --border-light: rgba(255, 255, 255, 0.1);
+    --text-primary: #ffffff;
+    --text-muted: #94a3b8;
+    
+    /* Font */
+    --font-heading: 'Syne', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    
+    /* Menyesuaikan warna neon dari gambar referensi */
+    --clr-cyan: #00f2fe;
+    --clr-purple: #4facfe;
+    --clr-pink: #f093fb;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+    width: 100%;
+    /* Memaksa elemen utama selalu di tengah layar */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Ambient Fluid Blobs (Disesuaikan warnanya biar kayak neon) */
+.ambient-blur {
+    position: absolute;
+    width: 50vw;
+    height: 50vw;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+    opacity: 0.3;
+    pointer-events: none;
+    animation: pulseGlow 10s infinite alternate ease-in-out;
+}
+
+.blob-1 {
+    background: var(--clr-cyan);
+    top: -10%;
+    left: -10%;
+}
+
+.blob-2 {
+    background: var(--clr-pink);
+    top: 40%;
+    right: -10%;
+    animation-delay: -3s;
+}
+
+.blob-3 {
+    background: var(--clr-purple);
+    bottom: -10%;
+    left: 20%;
+    animation-delay: -6s;
+}
+
+@keyframes pulseGlow {
+    0% { transform: scale(1); opacity: 0.2; }
+    100% { transform: scale(1.2); opacity: 0.4; }
+}
+
+/* Navbar Styles */
+.navbar {
+    position: fixed; /* Bikin navbar selalu nempel di atas saat di-scroll */
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    /* Efek Kaca (Glassmorphism) yang aman dan gak nabrak */
+    background: rgba(10, 15, 26, 0.6); 
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border-light);
+    z-index: 1000; /* Memastikan navbar selalu di paling depan */
+}
+
+.nav-logo img {
+    height: 40px; /* Ukuran logo */
+    width: auto;
+    border-radius: 50%; /* Bikin logonya jadi bulat */
+    object-fit: cover;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 35px;
+}
+
+.nav-menu li a {
+    text-decoration: none;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    display: inline-block; /* Diperlukan agar animasi scale jalan */
+}
+
+/* Efek neon saat menu diarahkan (hover) */
+.nav-menu li a:hover, 
+.nav-menu li a.active {
+    color: var(--clr-cyan);
+    text-shadow: 0 0 12px rgba(0, 242, 254, 0.4);
+}
+
+/* Efek saat menu sedang DIKLIK */
+.nav-menu li a:active {
+    transform: scale(0.92); /* Teks sedikit mengecil seperti ditekan */
+    color: var(--clr-pink); /* Warna berubah pink sekejap */
+    text-shadow: 0 0 15px rgba(240, 147, 251, 0.6);
+}
+
+/* Hero Section */
+.hero-section {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    margin-top: 100px; /* Jarak atas sudah disesuaikan dengan Navbar */
+    width: 100%;
+}
+
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 5vw, 4.5rem); 
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+/* Tulisan Frontend diubah warnanya jadi Cyan -> Pink/Purple */
+.highlight {
+    background: linear-gradient(90deg, #00f2fe, #f093fb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+.hero-desc {
+    font-size: clamp(1rem, 1.5vw, 1.1rem);
+    color: var(--text-muted);
+    max-width: 600px;
+    font-weight: 400;
+}
+
+/* Gallery Section */
+.gallery-section {
+    padding: 60px 24px;
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+/* Garis bawah pada judul "Karya & Proyek" */
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--clr-cyan), var(--clr-pink));
+    margin: 12px auto 0 auto;
+    border-radius: 10px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* Card Styles */
+.card {
+    background: var(--card-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-light);
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 242, 254, 0.15);
+}
+
+.card-image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover .card-image img {
+    transform: scale(1.05);
+}
+
+.card-content {
+    padding: 24px;
+}
+
+.card-content h3 {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Footer Section */
+.footer-section {
+    padding: 80px 20px;
+    text-align: center;
+    width: 100%;
+}
+
+.footer-section h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    margin-bottom: 15px;
+}
+
+.footer-section p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 500px;
+    margin: 0 auto 30px auto;
+}
+
+/* Tombol Hubungi Saya */
+.contact-btn {
+    background: linear-gradient(90deg, #00f2fe, #4facfe);
+    color: #ffffff;
+    border: none;
+    padding: 15px 35px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0, 242, 254, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-btn:hover {
+    transform: translateY(-3px);
+}
+
+/* Efek saat tombol Hubungi Saya diklik */
+.contact-btn:active {
+    transform: translateY(0) scale(0.95);
+    box-shadow: 0 5px 10px rgba(0, 242, 254, 0.2);
+}
+
+/* Animasi Scroll */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animate-on-scroll.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Social Media Handles */
+.social-links {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.social-links a {
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+    display: inline-block; /* Diperlukan agar efek scale diklik bisa bekerja */
+    cursor: pointer;
+}
+
+.social-links a:hover {
+    color: var(--clr-cyan);
+}
+
+/* Efek saat ikon sosial media diklik */
+.social-links a:active {
+    transform: scale(0.85);
+    color: var(--clr-pink);
+}
+
+/* --- TATA LETAK SECTION ABOUT DENGAN GAMBAR 828x1472 (index.html) --- */
+.about-section {
+    padding: 80px 24px 120px 24px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.about-content {
+    display: flex;
+    align-items: center; /* Membuat teks di kanan otomatis berada di tengah-tengah tinggi gambar */
+    justify-content: center;
+    gap: 60px;
+    background: var(--card-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-light);
+    padding: 50px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    max-width: 1100px;
+    width: 100%;
+}
+
+/* Kontainer Gambar Vertikal (Kiri) */
+.about-image-container {
+    flex: 0 0 35%; /* Gambar mengambil 35% lebar dari kontainer utama */
+    max-width: 350px; /* Batas maksimal lebar agar tidak terlalu besar di laptop */
+    aspect-ratio: 828 / 1472; /* Mengunci proporsi persis sesuai keinginan ko */
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 242, 254, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    
+    /* Animasi interaktif saat di-hover */
+    transform: translateY(0);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.about-image-container:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 25px 50px rgba(0, 242, 254, 0.4);
+}
+
+.about-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Memastikan gambar memenuhi kontainer tanpa merusak rasio */
+}
+
+/* Kontainer Teks (Kanan) */
+.about-text {
+    text-align: left;
+    flex: 1; /* Mengisi sisa ruang yang ada di sebelah kanan gambar */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Animasi Ketik "Siapa Aku?" */
+.about-text h2 { 
+    color: var(--clr-cyan); 
+    margin-bottom: 20px; 
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    
+    /* Pengaturan wajib untuk efek ngetik */
+    display: inline-block;
+    overflow: hidden; 
+    white-space: nowrap; 
+    border-right: 3px solid var(--clr-cyan); /* Ini jadi kursor kedap-kedipnya */
+    width: 0; /* Lebar disembunyikan dulu (0) */
+}
+
+/* Animasi baru mulai berjalan KETIKA section di-scroll */
+.about-section.show .about-text h2 {
+    animation: 
+        typing 1.2s steps(11, end) forwards, 
+        blinkCursor 0.7s step-end infinite;
+    animation-delay: 0.3s; 
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 5.8em; } 
+}
+
+@keyframes blinkCursor {
+    from, to { border-color: transparent; }
+    50% { border-color: var(--clr-cyan); }
+}
+
+.about-text p {
+    color: var(--text-muted);
+    margin-bottom: 35px; /* Jarak antara teks dan tombol */
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.about-text .social-links {
+    margin-top: 25px;
+    justify-content: flex-start; /* Menggeser ikon ke kiri sejajar dengan tombol */
+}
+
+/* =========================================
+   TATA LETAK HALAMAN PROFIL KHUSUS (profil.html)
+   ========================================= */
+.profile-page-section {
+    width: 100%;
+    padding: 120px 24px 80px 24px;
+    display: flex;
+    justify-content: center;
+}
+
+.profile-page-content {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    background: var(--card-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-light);
+    padding: 50px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Foto Kotak 1x1 */
+.profile-square-img {
+    flex: 0 0 320px;
+    aspect-ratio: 1 / 1;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 242, 254, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.profile-square-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.profile-square-img:hover img {
+    transform: scale(1.05);
+}
+
+/* Detail Teks Halaman Profil */
+.profile-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.profile-details h2 {
+    color: var(--clr-cyan);
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+.profile-details p {
+    color: var(--text-muted);
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+/* Tombol WhatsApp (Hijau) */
+.wa-btn {
+    background: linear-gradient(90deg, #10b981, #059669);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+/* Tombol CV (Outline) */
+.cv-btn {
+    background: transparent;
+    border: 2px solid var(--clr-pink);
+    color: var(--clr-pink);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.cv-btn:hover {
+    background: rgba(240, 147, 251, 0.1);
+}
+
+/* =========================================
+   TATA LETAK HALAMAN SKILL (skill.html)
+   ========================================= */
+.skills-section {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 120px 24px 80px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.skills-header {
+    text-align: center;
+    max-width: 700px;
+    margin-bottom: 50px;
+}
+
+.skills-header h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--text-primary);
+    margin-bottom: 15px;
+}
+
+.skills-header p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.skills-grid {
+    display: grid;
+    /* Membuat kolom otomatis menyesuaikan layar, minimal lebar 140px */
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 25px;
+    width: 100%;
+}
+
+/* Kartu Skill */
+.skill-card {
+    background: var(--card-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-light);
+    border-radius: 20px;
+    padding: 35px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    cursor: pointer;
+}
+
+.skill-card i {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    color: var(--text-muted); /* Warna awal ikon sebelum dihover */
+    transition: color 0.4s ease, filter 0.4s ease;
+}
+
+.skill-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Efek Hover Dinamis Mengikuti Warna Brand */
+.skill-card:hover {
+    transform: translateY(-10px);
+    background: rgba(30, 41, 59, 0.8);
+}
+
+.skill-card:hover .html-color { color: #E34F26; filter: drop-shadow(0 0 10px rgba(227, 79, 38, 0.6)); }
+.skill-card:hover .css-color { color: #1572B6; filter: drop-shadow(0 0 10px rgba(21, 114, 182, 0.6)); }
+.skill-card:hover .js-color { color: #F7DF1E; filter: drop-shadow(0 0 10px rgba(247, 223, 30, 0.6)); }
+.skill-card:hover .react-color { color: #61DAFB; filter: drop-shadow(0 0 10px rgba(97, 218, 251, 0.6)); }
+.skill-card:hover .bs-color { color: #7952B3; filter: drop-shadow(0 0 10px rgba(121, 82, 179, 0.6)); }
+.skill-card:hover .git-color { color: #ffffff; filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.6)); }
+.skill-card:hover .figma-color { color: #F24E1E; filter: drop-shadow(0 0 10px rgba(242, 78, 30, 0.6)); }
+.skill-card:hover .term-color { color: #4ADE80; filter: drop-shadow(0 0 10px rgba(74, 222, 128, 0.6)); }
+
+.skill-card:hover:has(.html-color) { border-color: #E34F26; box-shadow: 0 15px 30px rgba(227, 79, 38, 0.15); }
+.skill-card:hover:has(.css-color) { border-color: #1572B6; box-shadow: 0 15px 30px rgba(21, 114, 182, 0.15); }
+.skill-card:hover:has(.js-color) { border-color: #F7DF1E; box-shadow: 0 15px 30px rgba(247, 223, 30, 0.15); }
+.skill-card:hover:has(.react-color) { border-color: #61DAFB; box-shadow: 0 15px 30px rgba(97, 218, 251, 0.15); }
+.skill-card:hover:has(.bs-color) { border-color: #7952B3; box-shadow: 0 15px 30px rgba(121, 82, 179, 0.15); }
+.skill-card:hover:has(.git-color) { border-color: #ffffff; box-shadow: 0 15px 30px rgba(255, 255, 255, 0.15); }
+.skill-card:hover:has(.figma-color) { border-color: #F24E1E; box-shadow: 0 15px 30px rgba(242, 78, 30, 0.15); }
+.skill-card:hover:has(.term-color) { border-color: #4ADE80; box-shadow: 0 15px 30px rgba(74, 222, 128, 0.15); }
+
+
+/* --- RESPONSIF UNTUK HP (Semua Halaman) --- */
+@media (max-width: 768px) {
+    /* 1. Navbar: Biarkan logo dan menu punya ruang */
+    .navbar {
+        padding: 15px 20px !important;
+        flex-wrap: wrap; /* Mengizinkan menu turun ke bawah jika tidak muat */
+        justify-content: center; /* Memusatkan logo & menu di HP */
+        gap: 15px;
+    }
+
+    /* 2. Nav Menu: Perkecil gap dan font */
+    .nav-menu {
+        gap: 10px !important;
+        font-size: 0.8rem;
+    }
+
+    /* 3. Judul Utama: Clamp agar dinamis */
+    .hero-title {
+        font-size: clamp(1.6rem, 6vw, 2.2rem) !important;
+        word-break: break-word; /* Memaksa kata yang panjang untuk turun baris */
+        width: 100%;
+        padding: 0 10px;
+    }
+
+    /* 4. Hero Section: Sesuaikan margin */
+    .hero-section {
+        margin-top: 100px !important; /* Tambahkan sedikit jarak agar tidak menabrak navbar */
+        min-height: auto; /* Agar tidak terlalu tinggi di HP */
+    }
+}
+
+    /* About Section & Profil jadi satu kolom (vertikal) */
+    .about-content, .profile-page-content {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px;
+    }
+    
+    /* Gambar about jadi ukuran pas di layar HP */
+    .about-image-container {
+        width: 100%;
+        max-width: 250px;
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    /* Grid proyek jadi 1 kolom penuh */
+    .grid-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    /* Padding global agar tidak mepet layar */
+    body { padding: 0 10px; }
+    
+    /* Tombol jadi full width di HP biar enak dipencet */
+    .contact-btn, .wa-btn, .cv-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+/* =========================================
+   TATA LETAK HALAMAN CV (cv.html)
+   ========================================= */
+.cv-page-section {
+    width: 100%;
+    padding: 120px 24px 80px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cv-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.cv-header h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.cv-header p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+/* Container Kaca Pembungkus CV */
+.cv-container {
+    width: 100%;
+    max-width: 1000px; /* Diperlebar agar PDF tampil penuh */
+    background: var(--card-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-light);
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    
+    /* Memastikan tata letak atas-bawah (PDF di atas, tombol di bawah) */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px; 
+}
+
+/* Memaksa ukuran PDF jadi Full */
+.cv-pdf-viewer {
+    width: 100%;
+    height: 80vh; /* Mengambil 80% tinggi layar monitor/HP */
+    border-radius: 12px;
+    border: none; /* Menghilangkan garis pinggir bawaan browser */
+    background-color: #ffffff; /* Pastikan background PDF selalu putih */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Modifikasi Tombol Download */
+.download-btn {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.1rem;
+    padding: 15px 40px;
+}
+
+/* Responsif untuk HP */
+@media (max-width: 768px) {
+    .cv-container {
+        padding: 20px 15px;
+    }
+    .cv-pdf-viewer {
+        height: 70vh; /* Sedikit dikecilkan jika di HP agar pas */
+    }
+}
+
+/* Reset & Global */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+    --bg-main: #0f172a;
+    --card-glass: rgba(255, 255, 255, 0.05);
+    --text-primary: #f8fafc;
+    --clr-cyan: #22d3ee;
+    --clr-pink: #f472b6;
+}
+body { background-color: var(--bg-main); color: var(--text-primary); font-family: 'Plus Jakarta Sans', sans-serif; }
+
+/* Animasi Judul (Typing Effect) */
+.hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    overflow: hidden;
+    border-right: 3px solid var(--clr-cyan);
+    white-space: nowrap;
+    animation: typing 3s steps(30, end), blink 0.7s infinite;
+}
+@keyframes typing { from { width: 0; } to { width: 100%; } }
+@keyframes blink { 50% { border-color: transparent; } }
+
+/* Navbar Glassmorphism */
+.navbar {
+    position: fixed; top: 0; width: 100%; padding: 20px 40px;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(10px);
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Card Rapi */
+.card, .about-content, .cv-container {
+    background: var(--card-glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 30px;
+}
+/* Untuk HP (Layar di bawah 768px) */
+@media (max-width: 768px) {
+    /* 1. Navbar: Biarkan logo dan menu menumpuk atau lebih rapat */
+    .navbar { padding: 15px 20px; }
+    
+    /* 2. Grid Proyek: Ubah dari banyak kolom jadi 1 kolom saja */
+    .grid-container {
+        grid-template-columns: 1fr; /* Jadi satu baris memanjang ke bawah */
+        gap: 20px;
+    }
+    
+    /* 3. Section About/Profil: Ubah flex-direction jadi column agar gambar di atas, teks di bawah */
+    .about-content, .profile-page-content {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    /* 4. Font: Kecilkan ukuran judul agar tidak memenuhi layar */
+    .hero-title { font-size: 2rem; }
+    .section-title { font-size: 1.8rem; }
+}
+img {
+    max-width: 100%;
+    height: auto;
+}
